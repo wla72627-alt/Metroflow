@@ -1,66 +1,159 @@
 
 # 🚇 Metroflow
 
-### Predictive Crowd Management for Riyadh Metro
+### IoT-Based Predictive Crowd Management and Integrated Mobility System
 
-**Predict. Guide. Balance.**
+**Predict. Guide. Transform.**
 
 ## 🌐 Live Interactive Prototype
 
-[Launch Metroflow V2](https://metroflow-riyadh.streamlit.app/)
+[Launch Metroflow V3](https://metroflow-riyadh.streamlit.app/)
 
 ## Project Overview
 
-Metroflow is an AI and IoT-based predictive crowd management solution designed to anticipate congestion, optimize passenger distribution, and improve the passenger experience across Riyadh Metro stations.
+Metroflow is an IoT-based predictive crowd management and integrated mobility solution designed to improve the safety, efficiency, and passenger experience of Riyadh's public transportation network.
 
-The current prototype demonstrates a simulated crowd management scenario inspired by KAFD Metro Station.
+The system proposes a distributed network of IoT sensors across metro stations, trains, and buses to collect real-time occupancy and passenger movement data.
+
+Artificial intelligence analyzes the collected data to predict congestion, while a decision support engine recommends practical operational solutions based on available transportation capacity.
+
+The current interactive software prototype demonstrates these concepts using simulated data in a scenario inspired by KAFD Metro Station.
 
 ## Problem Statement
 
-During peak hours, uneven passenger distribution can lead to:
+During peak hours and large-scale events, public transportation networks may experience:
 
 - Platform congestion.
-- Uneven carriage occupancy.
-- Increased boarding delays.
-- Reduced passenger comfort.
-- Potential safety risks.
+- Uneven passenger distribution.
+- Uneven train carriage occupancy.
+- Incoming trains with insufficient available capacity.
+- Increased boarding and waiting times.
+- Limited transportation alternatives.
+- Potential passenger safety risks.
+
+Passenger redistribution alone becomes insufficient when all platform zones and incoming trains are crowded.
+
+Metroflow addresses this challenge through coordinated crowd management and integrated transportation alternatives.
 
 ## Proposed Solution
 
-Metroflow combines IoT sensing, machine learning, and intelligent decision support to predict congestion before it occurs and recommend alternative passenger routes.
+Metroflow combines IoT sensing, wireless communication, machine learning, and operational decision support.
 
-## System Architecture
+The system recommends appropriate interventions according to congestion levels and available transportation capacity.
+
+### Operational Solutions
+
+| Scenario | Recommended Solution |
+|---|---|
+| Single zone congestion | Redistribute passengers |
+| Uneven carriage occupancy | Guide passengers toward available carriages |
+| Full station congestion | Regulate incoming passenger flow |
+| Full incoming train | Organize waiting and verify capacity after alighting |
+| Persistent train congestion | Recommend additional train services when feasible |
+| Insufficient metro capacity | Recommend suitable alternative bus services |
+| Exceptional passenger demand | Propose supplementary shuttle buses |
+| Stale or unavailable sensor data | Suspend affected guidance and notify operators |
+
+Safety-sensitive operational actions require operator approval.
+
+## Proposed IoT Architecture
 
 ```mermaid
 flowchart TD
-    A[IoT People Counting Sensors] --> B[Edge Gateway]
-    B --> C[Data Processing]
-    C --> D[ML Congestion Prediction]
-    D --> E[Decision Support Engine]
-    E --> F[Operator Dashboard]
-    E --> G[Passenger Guidance]
-    E --> H[Gate Management Advisory]
+    A[Station IoT Node] --> D[Wi-Fi and MQTT]
+    B[Train IoT Node] --> D
+    C[Bus IoT Node] --> D
+    D --> E[Data Processing and Validation]
+    E --> F[AI Congestion Prediction]
+    F --> G[Decision Support Engine]
+    G --> H[Operator Dashboard]
+    H --> I[Operator Approval]
+    I --> J[Passenger Guidance]
+    I --> K[Gate Management Advisory]
+    I --> L[Train Capacity Management]
+    I --> M[Alternative Bus Services]
+    J --> N[Continuous Feedback]
+    K --> N
+    L --> N
+    M --> N
+    N --> E
 ```
 
-## Prototype V2 Features
+## Proposed IoT Nodes
 
-- Interactive smart crowd control dashboard.
-- Three simulated platform zones.
+### 1. Smart Station Node
+
+- ESP32 microcontroller.
+- IR break-beam passenger counting sensors.
+- Passenger movement direction detection.
+- Platform zone occupancy monitoring.
+- Passenger arrival and departure rates.
+
+### 2. Smart Train Node
+
+- ESP32 microcontroller.
+- Load cells with HX711 modules.
+- Time-of-Flight presence sensor.
+- Carriage occupancy estimation.
+- Available passenger capacity estimation.
+
+### 3. Smart Bus Node
+
+- ESP32 microcontroller.
+- Load cell with HX711 module.
+- Time-of-Flight presence sensor.
+- Bus occupancy estimation.
+- Remaining passenger capacity estimation.
+
+Bus service readiness and destination suitability require additional operator or transport service information.
+
+The proposed weight-based sensors are intended for the physical demonstration model and require further validation for real-world passenger counting.
+
+## IoT Communication Technologies
+
+| Component | Proposed Technology |
+|---|---|
+| Microcontroller | ESP32 |
+| Sensing | IR, Load Cell, ToF |
+| Wireless Connectivity | Wi-Fi |
+| Network Protocol | IP |
+| Transport Protocol | TCP |
+| Application Protocol | MQTT |
+| Security | TLS and Device Authentication |
+| Data Format | JSON |
+| Data Processing | Python |
+| Dashboard | Streamlit |
+
+The physical sensor network and MQTT communication are planned integrations and are not yet connected to the current software prototype.
+
+## Prototype V3 Features
+
+- Integrated mobility control dashboard.
+- Three simulated IoT nodes.
+- Simulated IoT telemetry and JSON payloads.
+- IoT node connection status monitoring.
+- Three interactive platform zones.
 - Adjustable passenger arrival and departure rates.
 - Five-minute congestion prediction.
-- Machine learning model using synthetic data.
+- Random Forest machine learning model.
 - Color-coded congestion risk indicators.
+- Independent simulated train carriage occupancy.
+- Estimated carriage capacity after passenger alighting.
+- Alternative bus availability and capacity monitoring.
+- Bus readiness and destination suitability controls.
 - Dynamic passenger routing recommendations.
 - Interactive station flow map.
-- Illustrative carriage demand visualization.
+- Operational decision support.
 - Operator approval mechanism.
 - Unavailable destination handling.
-- Stale sensor data handling.
-- Scenario comparison with and without guidance.
+- Simulated offline and stale IoT nodes.
+- Safe upstream waiting area controls.
+- Intervention comparison and simulated feedback.
+- Upstream waiting and bus diversion indicators.
 
 ## Machine Learning
 
-The prototype uses a machine learning model to estimate future zone occupancy based on:
+Metroflow uses a Random Forest Regressor to estimate future platform zone occupancy based on:
 
 - Current occupancy.
 - Passenger arrival rate.
@@ -68,70 +161,125 @@ The prototype uses a machine learning model to estimate future zone occupancy ba
 
 The prediction horizon is five minutes.
 
-The observed holdout Mean Absolute Error (MAE) is approximately **2.86 percentage points** on synthetic data.
+The displayed holdout Mean Absolute Error (MAE) is approximately **2.86 percentage points** on synthetic data.
 
 This result does not represent validated performance under real metro operating conditions.
 
-## Prototype Testing Results
+Operational recommendations also consider independently simulated train and bus capacity information.
 
-The following results were observed during interactive simulation testing.
+## Simulation and Evaluation
 
-| Test Scenario | Without Guidance | With Guidance |
-|---|---:|---:|
-| Peak-hour congestion | 5 | 0 |
-| Alternative destination unavailable | 5 | 2 |
-| Stale sensor data | 5 | 5 |
+The prototype supports configurable congestion scenarios, including:
 
-Metric: zone-minutes at or above the illustrative 80% occupancy threshold.
+- Normal operation.
+- Single zone congestion.
+- Full station congestion.
+- Full incoming train.
+- Alternative bus availability.
+- Limited transportation capacity.
+- Offline or stale IoT nodes.
 
-### Key Findings
+### Evaluation Metrics
 
-- Peak-hour scenario: 100% reduction in above-threshold zone-minutes during the tested simulation.
-- Unavailable destination scenario: 60% reduction in the tested simulation.
-- Stale data scenario: automated guidance is suspended.
-- Operator approval is required to simulate the application of guidance.
+- Zone-minutes at or above the illustrative 80% occupancy threshold.
+- Maximum platform zone occupancy.
+- Upstream passenger waiting.
+- Passenger diversions to alternative bus services.
+- Comparison with and without approved interventions.
 
-These results demonstrate the concept under selected synthetic scenarios and are not field-validated outcomes.
+The current V3 interface has been deployed successfully.
+
+Comprehensive V3 scenario testing and real-world validation remain pending.
+
+All simulation results are illustrative and must not be interpreted as measured operational improvements.
+
+## Continuous Feedback
+
+The proposed system follows a continuous monitoring cycle:
+
+1. Collect occupancy and passenger movement data.
+2. Transmit data through the IoT network.
+3. Validate and analyze incoming readings.
+4. Predict potential congestion.
+5. Recommend suitable operational interventions.
+6. Obtain operator approval when required.
+7. Monitor updated conditions and evaluate intervention effectiveness.
 
 ## Safety and Privacy
 
 - Aggregate passenger counts instead of personal identification.
-- Proposed secure IoT communication using MQTT over TLS.
+- Proposed MQTT communication secured using TLS.
+- Proposed device authentication.
 - Human-in-the-loop decision making.
 - No automatic physical gate actuation.
+- Capacity-aware passenger guidance.
 - Unavailable destinations excluded from recommendations.
-- Guidance suspended when sensor data is stale.
-- Standard station procedures remain the fallback.
+- Safe waiting area capacity considerations.
+- Stale and offline sensor data handling.
+- Standard station procedures as the operational fallback.
 
 ## Technologies
 
-### Current Prototype
+### Current Software Prototype
 
 - Python
 - Streamlit
-- Machine Learning
+- NumPy
+- Pandas
+- Scikit-learn
+- Random Forest Regression
 - Synthetic Data Simulation
 - Interactive Data Visualization
 - GitHub
 - Streamlit Community Cloud
 
-### Proposed Future Integration
+### Proposed Physical IoT Prototype
 
-- IoT People Counting Sensors
-- Edge Computing
-- MQTT over TLS
-- Cloud Analytics
-- Digital Passenger Information Displays
-- Mobile Passenger Guidance
+- ESP32
+- IR Break-Beam Sensors
+- Load Cells
+- HX711 Amplifier Modules
+- Time-of-Flight Sensors
+- Wi-Fi
+- MQTT
+- JSON Telemetry
+- Secure Device Communication
+
+### Future Operational Integration
+
+- Metro station monitoring systems.
+- Train occupancy monitoring systems.
+- Bus service and capacity information.
+- Digital passenger information displays.
+- Mobile passenger guidance.
+- Station operator control systems.
+
+## Innovation
+
+Metroflow goes beyond conventional crowd monitoring by combining:
+
+- Predictive congestion management.
+- Distributed IoT data collection.
+- Capacity-aware passenger redistribution.
+- Coordinated station and train management.
+- Alternative bus transportation recommendations.
+- Human-supervised operational decisions.
+- Continuous intervention evaluation.
+
+Rather than simply detecting congestion, Metroflow aims to identify developing congestion and recommend practical solutions across multiple transportation modes.
 
 ## Expected Impact
 
 - Reduced platform congestion.
 - Improved passenger safety and comfort.
 - More balanced passenger distribution.
+- Better utilization of train capacity.
+- Improved transportation coordination.
+- Reduced boarding and waiting delays.
 - Improved operational efficiency.
-- Reduced boarding delays.
-- Data-driven crowd management.
+- More sustainable urban mobility.
+
+These are expected benefits that require real-world validation.
 
 ## Repository Structure
 
@@ -148,24 +296,37 @@ streamlit run app.py
 
 ## Development Roadmap
 
-- [x] Concept and system architecture
+- [x] Initial project concept
 - [x] Synthetic passenger data simulation
 - [x] Congestion prediction model
 - [x] Passenger guidance mechanism
 - [x] Interactive operator dashboard
-- [x] Prototype deployment
-- [x] Initial simulation testing
-- [ ] Physical IoT sensor integration
+- [x] Initial V2 simulation testing
+- [x] Integrated mobility architecture design
+- [x] Simulated IoT node monitoring
+- [x] Train occupancy simulation
+- [x] Bus capacity simulation
+- [x] Expanded operational decision support
+- [x] Metroflow V3 deployment
+- [ ] Comprehensive V3 scenario testing
+- [ ] Physical IoT prototype construction
+- [ ] ESP32 sensor integration
+- [ ] Live MQTT data transmission
 - [ ] Real-world model validation
 - [ ] Station pilot deployment
+- [ ] Metro and bus operational integration
 
 ## Development Status
 
-**Version:** V2 — Interactive Concept Prototype
+**Version:** V3 — Integrated Mobility Concept Prototype
 
-Metroflow currently operates using synthetic simulation data. It is not connected to live sensors, physical gates, or Riyadh Metro operational systems.
+Metroflow currently operates using simulated sensor readings and synthetic passenger data.
 
-The station layout, capacity assumptions, and congestion thresholds are illustrative and require validation before real-world deployment.
+The software prototype is not connected to live IoT sensors, physical gates, Riyadh Metro, or Riyadh bus operational systems.
+
+The proposed physical prototype will demonstrate real-time sensing, wireless data transmission, occupancy estimation, and continuous feedback.
+
+Station layouts, capacity assumptions, congestion thresholds, and simulated interventions are illustrative and require validation before real-world deployment.
 
 ## Team
 
@@ -181,4 +342,8 @@ IoThon 2026
 
 ---
 
-**Metroflow | Smarter Crowds, Smoother Rides.**
+### Metroflow
+
+**Predict. Guide. Transform.**
+
+*Smarter Mobility. Better Journeys.*
